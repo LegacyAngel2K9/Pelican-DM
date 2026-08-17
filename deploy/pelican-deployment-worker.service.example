@@ -1,0 +1,24 @@
+[Unit]
+Description=Pelican Deployment Manager Job Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pelican-deploy
+Group=pelican-deploy
+WorkingDirectory=/var/www/pelican-deployment-manager
+ExecStart=/usr/bin/php /var/www/pelican-deployment-manager/spark jobs:work --sleep=3
+Environment=CI_ENVIRONMENT=production
+UMask=0027
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/www/pelican-deployment-manager/writable
+
+[Install]
+WantedBy=multi-user.target

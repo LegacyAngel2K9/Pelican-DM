@@ -1,0 +1,18 @@
+[Unit]
+Description=Queue Pelican Deployment Manager server status refreshes
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=pelican-deploy
+Group=pelican-deploy
+WorkingDirectory=/var/www/pelican-deployment-manager
+ExecStart=/usr/bin/php /var/www/pelican-deployment-manager/spark servers:refresh-status
+Environment=CI_ENVIRONMENT=production
+UMask=0027
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/www/pelican-deployment-manager/writable

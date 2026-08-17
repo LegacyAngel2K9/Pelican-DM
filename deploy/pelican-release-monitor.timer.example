@@ -1,0 +1,11 @@
+[Unit]
+Description=Check Pelican releases daily at midnight
+
+[Timer]
+OnCalendar=*-*-* 00:00:00
+AccuracySec=1min
+Persistent=true
+Unit=pelican-release-monitor.service
+
+[Install]
+WantedBy=timers.target

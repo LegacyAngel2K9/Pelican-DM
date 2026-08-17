@@ -1,0 +1,13 @@
+# Pelican Deployment Manager public front controller.
+# The production DocumentRoot must point to this public/ directory.
+RewriteEngine On
+RewriteBase /
+
+# Preserve bearer/basic authorization before the front-controller rule.
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Serve existing public assets directly and route everything else to CI4.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ /index.php/$1 [L,QSA]

@@ -1,0 +1,55 @@
+# Composer dependencies
+/vendor/
+
+# Machine-local configuration and secrets
+.env
+.env.*
+!.env.example
+/application.php
+/pelican-deployment-manager-config/
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_ed25519*
+
+# Runtime data (keep only protective placeholders)
+/writable/cache/*
+!/writable/cache/index.html
+/writable/debugbar/*
+!/writable/debugbar/index.html
+/writable/logs/*
+!/writable/logs/index.html
+/writable/session/*
+!/writable/session/index.html
+/writable/uploads/*
+!/writable/uploads/index.html
+
+# Tests, coverage, and local tooling
+/.phpunit.cache/
+/.phpunit.result.cache
+/coverage/
+phpunit.xml
+*.cache
+*.log
+
+# Database exports, archives, and backups
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.backup
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# IDE and operating-system files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+

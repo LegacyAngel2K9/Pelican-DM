@@ -1,0 +1,12 @@
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Development fallback only. Production must use public/ as DocumentRoot.
+    RewriteRule ^(?:app|deploy|scripts|tests|vendor|writable)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:composer\.(?:json|lock)|spark|preload\.php|README\.md|INSTALL\.md|SECURITY\.md|NOTICE\.md|LICENSE)$ - [F,L,NC]
+    RewriteRule ^public(?:/|$) - [L,NC]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
