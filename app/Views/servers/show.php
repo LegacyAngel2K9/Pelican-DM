@@ -565,6 +565,7 @@ $formatUptime = static function (?int $seconds): string {
                         <option value="<?= esc((string) $panelOption['id'], 'attr') ?>"><?= esc($panelOption['name'] . ' · ' . $panelOption['base_url']) ?></option>
                     <?php endforeach ?>
                 </select>
+                <small>A Panel can manage multiple nodes. This server will be linked as one node in the selected Panel.</small>
             </label>
             <label>
                 <span>Display name</span>

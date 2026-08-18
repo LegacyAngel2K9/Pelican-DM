@@ -340,11 +340,12 @@ select { appearance: none; }
 .install-handoff-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; color: var(--green); background: rgba(77, 215, 162, .12); font-weight: 900; }
 .install-handoff h2 { margin: 0 0 .35rem; font-size: 1rem; }
 .install-handoff p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.5; }
-.wizard-actions { position: sticky; bottom: .75rem; z-index: 3; padding: .7rem; border: 1px solid var(--border); border-radius: 13px; background: rgba(8, 11, 18, .94); backdrop-filter: blur(14px); }
+.wizard-actions { position: static; padding: .7rem; border: 1px solid var(--border); border-radius: 13px; background: rgba(8, 11, 18, .72); }
 .secret-zone { display: grid; gap: 1rem; margin-top: .75rem; padding: 1.25rem; border: 1px solid rgba(239, 111, 85, .2); border-radius: 15px; background: rgba(239, 111, 85, .045); }
 .secret-zone h2 { margin: 0; font-size: 1rem; }
 .secret-zone p { margin: .3rem 0 0; color: var(--muted); font-size: .84rem; }
 .form-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .75rem; margin-top: .6rem; }
+.form-actions.wizard-actions { margin-top: 1.25rem; }
 .form-actions .button { max-width: 100%; white-space: normal; text-align: center; }
 .info-box { padding: .85rem 1rem; border: 1px solid #293449; border-radius: 12px; color: #abb6c6; background: rgba(66, 91, 142, .08); font-size: .82rem; line-height: 1.55; }
 .dns-guidance-stack { display: grid; gap: .75rem; margin: 1rem 0 1.25rem; }
