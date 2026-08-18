@@ -371,7 +371,8 @@ final readonly class PanelInstallationService
         $password = PanelRemoteCommandRunner::shellQuote($password);
 
         return <<<BASH
-mariadb --protocol=socket <<SQL
+# Keep the delimiter quoted so SQL identifier backticks remain literal.
+mariadb --protocol=socket <<'SQL'
 CREATE DATABASE IF NOT EXISTS `{$databaseName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER IF NOT EXISTS '{$databaseUser}'@'127.0.0.1' IDENTIFIED BY {$password};
 ALTER USER '{$databaseUser}'@'127.0.0.1' IDENTIFIED BY {$password};
