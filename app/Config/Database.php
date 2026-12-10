@@ -208,6 +208,12 @@ class Database extends Config
             }
         }
 
+        // TLS for managed MySQL (e.g. DigitalOcean on port 25060, which requires it):
+        // 'encrypt' => true, or an array such as ['ssl_verify' => false].
+        if (array_key_exists('encrypt', $database) && (is_bool($database['encrypt']) || is_array($database['encrypt']))) {
+            $this->default['encrypt'] = $database['encrypt'];
+        }
+
         $this->default['DBDriver'] = 'MySQLi';
         $this->default['DBDebug']  = ENVIRONMENT !== 'production';
 
