@@ -1,0 +1,15 @@
+{
+  "name": "pelican-deployment-manager",
+  "private": true,
+  "description": "Pelican Deployment Manager (CodeIgniter 4) on FrankenPHP worker mode, run by PM2 (Legacy Hosting Panel)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/lh/build.mjs",
+    "start": "node scripts/lh/start.mjs",
+    "worker": "node scripts/lh/spark.mjs jobs:work --sleep=3",
+    "update-scheduler": "node scripts/lh/spark-loop.mjs pelican:schedule-updates 60",
+    "server-refresh": "node scripts/lh/spark-loop.mjs servers:refresh-status 900"
+  }
+}

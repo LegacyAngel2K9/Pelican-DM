@@ -53,3 +53,7 @@ phpunit.xml
 Thumbs.db
 desktop.ini
 
+
+# Legacy Hosting Panel build output (FrankenPHP, Composer)
+/.lh/
+/public/frankenphp-worker.php
